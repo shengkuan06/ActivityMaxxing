@@ -204,7 +204,7 @@ Figure 2 breaks the proposed system into six functions and 18 subfunctions. The 
 
 Figure 3 shows the whole system as one process with four external entities and 19 data flows.
 
-![Figure 3: Context diagram](../Weekly%20Progress/WP7%20diagrams/Context_Diagram.png)
+![Figure 3: Context diagram](diagrams/Context_Diagram.png)
 
 | External entity | Sends to the system | Receives from the system |
 |---|---|---|
@@ -217,7 +217,7 @@ Instagram is not an external entity. Organizers paste a link into the post, but 
 
 ### 9.2 DFD Level 0
 
-![Figure 4: DFD Level 0](../Weekly%20Progress/WP7%20diagrams/DFD_Level_0.png)
+![Figure 4: DFD Level 0](diagrams/DFD_Level_0.png)
 
 | No. | Process | What it does | Data stores |
 |---|---|---|---|
@@ -234,7 +234,7 @@ The two diagrams balance: all 19 external flows appear on both.
 
 Figure 5 refines the five data stores into seven entities.
 
-![Figure 5: Entity relationship diagram](../Weekly%20Progress/WP8%20diagrams/ERD.png)
+![Figure 5: Entity relationship diagram](diagrams/ERD.png)
 
 | Entity | What one row is | Data store |
 |---|---|---|
@@ -397,7 +397,7 @@ All examples are made up. Times are stored in UTC and shown here in Malaysia tim
 
 Figure 6 shows four actors and 17 use cases.
 
-![Figure 6: Use case diagram](../Weekly%20Progress/WP8%20diagrams/Use_Case.png)
+![Figure 6: Use case diagram](diagrams/Use_Case.png)
 
 | ID | Use case | Actor | Process | Release |
 |---|---|---|---|---|
@@ -463,11 +463,11 @@ Figure 6 shows four actors and 17 use cases.
 
 **Event post approval.** Every post goes through a field check and an admin review before students see it.
 
-![Figure 7: Activity diagram, event post approval](../Weekly%20Progress/WP8%20diagrams/Activity_Post_Approval.png)
+![Figure 7: Activity diagram, event post approval](diagrams/Activity_Post_Approval.png)
 
 **Registration to check-in.** A student finds an event, then bookmarks it or registers. The organizer checks them in on the day.
 
-![Figure 8: Activity diagram, event registration and check-in](../Weekly%20Progress/WP8%20diagrams/Activity_Registration.png)
+![Figure 8: Activity diagram, event registration and check-in](diagrams/Activity_Registration.png)
 
 ## 14. System Design: Architecture
 
