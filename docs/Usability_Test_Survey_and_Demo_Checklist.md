@@ -4,33 +4,35 @@
 
 ---
 
-## Part 1: Usability Test Survey Form (Copy into Google Forms / Microsoft Forms)
+## Part 1: Usability Test Survey Form (Copy into Google Forms)
 
-**Form Title:** ActivityMaxxing — Usability Evaluation Survey (WIA2006)
+**Form Title:** ActivityMaxxing — Quick Usability Survey (WIA2006)
+**Estimated time for participant:** ~2 minutes (almost all click-to-select)
 **Target Participants:** 6 to 8 participants
-**Success Target:** All core tasks completed without help; **Average SUS score ≥ 68** (PRD §3, NFR-01).
+**Success Target:** Core tasks completed without help; **Average SUS score ≥ 68** (PRD §3, NFR-01).
 
-### Section 1: Consent & Participant Info
-1. **Consent Notice (Required checkbox):**
-   > *"This evaluation is for our WIA2006 course project (ActivityMaxxing). Only your task feedback and usability ratings are collected; no real student credentials are stored. Do you agree to participate?"*
-   - [ ] I agree to participate
-2. **Participant ID / Alias** *(Short answer, e.g., P01 – P08)*
-3. **Year of Study / Role** *(Multiple choice: Year 1, Year 2, Year 3, Year 4, Postgraduate, Other)*
+### Section 1: Quick Info (3 clicks)
+1. **Consent (Required checkbox):**
+   > *"This quick survey is for our WIA2006 project (ActivityMaxxing). No real student details are stored."*
+   - [ ] Yes, I agree to participate
+2. **Year of Study** *(Multiple choice)*: `Year 1` / `Year 2` / `Year 3` / `Year 4` / `Postgraduate` / `Other`
+3. **Device Used** *(Multiple choice)*: `Laptop / Desktop` / `Phone` / `Tablet`
 
-### Section 2: Task Feedback (Tasks T1–T6)
-*(Participants log in using the provided demo accounts: `student1@example.com`, `organizer@example.com`, `admin@example.com`.)*
+### Section 2: Task Completion (1 Multiple-Choice Grid)
+**Question:** *How did each task go?*
+- **Rows (6):**
+  - `T1: Find the 2 Hackathons`
+  - `T2: Search "AI" & register for Intro to ML`
+  - `T3: Follow Cybersecurity Club & bookmark CTF Night`
+  - `T4: Post a new event (Organizer)`
+  - `T5: Check in an attendee for Career Talk (Organizer)`
+  - `T6: Approve the pending post (Admin)`
+- **Columns (4 — pick one per row):**
+  - `Done easily` | `Done, slight hesitation` | `Needed help` | `Could not finish`
 
-For each task below, add a **Linear Scale (1 = Very Difficult to 5 = Very Easy)** plus an optional **Short Answer ("Any issues or comments?")**:
-
-- **T1 (Student):** Find the two upcoming Hackathon events (*CTF Night* and *FCSIT Hackathon*).
-- **T2 (Student):** Search for `"AI"` and register for *Intro to Machine Learning*.
-- **T3 (Student):** Follow **Cybersecurity Club** and bookmark *CTF Night*.
-- **T4 (Organizer):** Log in as organizer and submit a new event post.
-- **T5 (Organizer):** Open today's event (*Career Talk: Software Engineering*) and check in one attendee (`student2`).
-- **T6 (Admin):** Log in as admin and approve the pending post (*AI Paper Reading Circle*).
-
-### Section 3: System Usability Scale (SUS)
-Use a **5-point Likert Grid** (`1 = Strongly Disagree`, `2 = Disagree`, `3 = Neutral`, `4 = Agree`, `5 = Strongly Agree`) for all 10 standard items:
+### Section 3: Usability Rating — SUS (1 Multiple-Choice Grid, 1–5)
+**Question:** *Rate how much you agree with each statement (`1 = Strongly Disagree` to `5 = Strongly Agree`):*
+*(Standard 10-item SUS — keep wording exact so the score is valid.)*
 
 1. I think that I would like to use this system frequently.
 2. I found the system unnecessarily complex.
@@ -43,9 +45,20 @@ Use a **5-point Likert Grid** (`1 = Strongly Disagree`, `2 = Disagree`, `3 = Neu
 9. I felt very confident using the system.
 10. I needed to learn a lot of things before I could get going with this system.
 
-### Section 4: Open Feedback
-- **What did you like most about ActivityMaxxing?** *(Paragraph)*
-- **What was confusing or should be improved?** *(Paragraph)*
+### Section 4: Quick Feedback (Checkboxes + 1 Optional Box)
+1. **What worked well?** *(Checkboxes — tick all that apply)*
+   - [ ] Easy to find events
+   - [ ] Clean & readable design
+   - [ ] Fast registration
+   - [ ] Useful calendar & alerts
+   - [ ] Smooth organizer / admin flow
+2. **Any issues?** *(Checkboxes — tick all that apply)*
+   - [ ] No issues
+   - [ ] Hard to find a button or page
+   - [ ] Slow loading
+   - [ ] Looked awkward on my screen
+   - [ ] Confusing error message
+3. **Any quick suggestion? (Optional)** *(Short answer — not required)*
 
 ### SUS Scoring Formula (for Rohinesh's Analysis)
 For each participant:
