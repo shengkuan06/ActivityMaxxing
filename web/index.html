@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ActivityMaxxing</title>
+  <style>
+    :root {
+      --navy: #1C1B3A;
+      --cream: #F6F3EC;
+      --orange: #F28C28;
+      --deep-orange: #B34A06;
+      --muted: #6B6B80;
+      --line: #E4DFD3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    main {
+      max-width: 560px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    p { color: var(--muted); }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; }
+    input {
+      width: 100%;
+      padding: 0.65rem;
+      margin-top: 0.25rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      min-height: 44px;
+      background: var(--orange);
+      color: var(--navy);
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>ActivityMaxxing</header>
+  <main>
+    <h1>Deployment &amp; Backend Smoke Test</h1>
+    <p>Starter page for verifying Vercel hosting and Supabase Auth + RLS before the full UI is merged.</p>
+
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="student1@example.com" />
+      <label for="password">Password</label>
+      <input id="password" type="password" required />
+      <button type="submit">Test Login &amp; DB</button>
+    </form>
+
+    <div id="status">Waiting for test...</div>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './js/config.js';
+
+    const statusEl = document.getElementById('status');
+    const configured = !SUPABASE_URL.includes('YOUR-PROJECT-REF')
+      && !SUPABASE_PUBLISHABLE_KEY.includes('YOUR-PUBLISHABLE');
+
+    if (!configured) {
+      statusEl.textContent = 'Config not set yet: paste your Supabase URL and publishable key into web/js/config.js.';
+    } else {
+      statusEl.textContent = 'Supabase config loaded. Sign in with a demo account to verify Auth + RLS.';
+    }
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!configured) return;
+
+      statusEl.textContent = 'Signing in...';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password });
+      if (authError) {
+        statusEl.textContent = `Auth failed: ${authError.message}`;
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('users')
+        .select('full_name, matric_no, role')
+        .eq('user_id', authData.user.id)
+        .single();
+
+      const { data: events, error: eventsError } = await supabase
+        .from('events')
+        .select('event_id, title, status');
+
+      if (profileError || eventsError) {
+        statusEl.textContent = `Signed in, but DB query failed:\n${(profileError || eventsError).message}`;
+        return;
+      }
+
+      statusEl.textContent =
+        `Connected!\nUser: ${profile.full_name} (${profile.role})\nVisible events: ${events.length}`;
+    });
+  </script>
+</body>
+</html>
